@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Calzado Femenino 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cloud': '#F9F8F6', // Cloud Dancer - tendencia 2026
+                        'butter': '#FDEEB1', // Yellow butter
+                        'chocolate': '#4A3728', // Marrón chocolate - el nuevo neutro
+                        'matcha': '#C1D3B4', // Verde matcha suave
+                        'sand': '#E5D3B3'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a more premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F8F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5D3B3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A3728;
+        }
+        .img-zoom-hover {
+            transition: transform 0.5s ease;
+        }
+        .group:hover .img-zoom-hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-cloud text-chocolate font-sans antialiased selection:bg-butter selection:text-chocolate">
+
+    <nav class="fixed w-full z-50 bg-cloud/90 backdrop-blur-md border-b border-sand/30 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-3xl font-semibold tracking-wider text-chocolate">AURA</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#tendencias" class="text-sm uppercase tracking-widest hover:text-sand transition-colors duration-300">Tendencias '26</a>
+                    <a href="#coleccion" class="text-sm uppercase tracking-widest hover:text-sand transition-colors duration-300">Colección</a>
+                    <a href="#bolsos" class="text-sm uppercase tracking-widest hover:text-sand transition-colors duration-300">Bolsos</a>
+                    <a href="#nosotros" class="text-sm uppercase tracking-widest hover:text-sand transition-colors duration-300">Nosotros</a>
+                </div>
+
+                <!-- Icons (Search, Cart) -->
+                <div class="flex items-center space-x-5">
+                    <button class="hover:text-sand transition-colors duration-300">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button class="hover:text-sand transition-colors duration-300 relative group" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-2 bg-chocolate text-cloud text-[10px] font-bold px-1.5 py-0.5 rounded-full group-hover:bg-sand group-hover:text-chocolate transition-colors duration-300">0</span>
+                    </button>
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden hover:text-sand transition-colors duration-300">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notificación emergente añadida al carrito -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-chocolate text-cloud px-6 py-3 rounded-none shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-butter"></i>
+        <span class="text-sm font-medium tracking-wide">Añadido al carrito</span>
+    </div>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=2000&auto=format&fit=crop" alt="Zapatos elegantes" class="w-full h-full object-cover object-center opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-r from-cloud/80 via-cloud/50 to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-left max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-xl">
+                <span class="block text-sm font-semibold tracking-[0.2em] text-chocolate mb-4 uppercase">Nueva Colección 2026</span>
+                <h1 class="text-5xl md:text-7xl font-serif font-medium leading-tight mb-6">
+                    Lujo silencioso,<br>
+                    <span class="italic text-chocolate/80">paso a paso.</span>
+                </h1>
+                <p class="text-lg text-chocolate/70 mb-10 font-light leading-relaxed">
+                    Descubre la fusión perfecta entre la comodidad absoluta y el diseño sofisticado. Tonos neutros, siluetas puras y materiales nobles para la mujer contemporánea.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#coleccion" class="bg-chocolate text-cloud px-8 py-4 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-all duration-300 border border-chocolate hover:border-sand">
+                        Explorar Colección
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tendencias" class="py-24 bg-cloud">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif mb-4">Las Claves de la Temporada</h2>
+                <div class="w-16 h-px bg-chocolate mx-auto"></div>
+                <p class="mt-6 text-chocolate/70 max-w-2xl mx-auto font-light">
+                    Esta primavera-verano 2026, apostamos por la funcionalidad sin perder un ápice de elegancia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tendencia 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-sand/20 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=800&auto=format&fit=crop" alt="Sneakerinas" class="w-full h-full object-cover img-zoom-hover mix-blend-multiply opacity-90" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Bailarinas Deportivas</h3>
+                    <p class="text-sm text-chocolate/70 font-light">La fusión perfecta. La delicadeza de una bailarina con la suela estructurada de una sneaker.</p>
+                </div>
+
+                <!-- Tendencia 2 -->
+                <div class="group cursor-pointer md:-translate-y-8">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-sand/20 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?q=80&w=800&auto=format&fit=crop" alt="Mocasines" class="w-full h-full object-cover img-zoom-hover mix-blend-multiply opacity-90" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Mocasines Destalonados</h3>
+                    <p class="text-sm text-chocolate/70 font-light">El zapato plano por excelencia se reinventa en tonos tierra y texturas de gamuza para un look relajado.</p>
+                </div>
+
+                <!-- Tendencia 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-6 bg-sand/20 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=800&auto=format&fit=crop" alt="Slingbacks" class="w-full h-full object-cover img-zoom-hover mix-blend-multiply opacity-90" />
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Slingbacks Elegantes</h3>
+                    <p class="text-sm text-chocolate/70 font-light">Tiras traseras y mini tacones cuadrados. La estética working girl más cómoda y refinada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="coleccion" class="py-24 bg-white border-y border-sand/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-serif mb-4">Novedades</h2>
+                    <div class="w-16 h-px bg-chocolate"></div>
+                </div>
+                <a href="#" class="hidden md:block text-sm uppercase tracking-widest border-b border-chocolate pb-1 hover:text-sand hover:border-sand transition-all">Ver Todo</a>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+                
+                <!-- Product 1 -->
+                <div class="group">
+                    <div class="relative overflow-hidden bg-cloud aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=600&auto=format&fit=crop" alt="Mocasín Siena" class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                        
+                        <!-- Etiqueta nuevo -->
+                        <span class="absolute top-4 left-4 bg-cloud text-chocolate text-xs uppercase tracking-wider px-2 py-1 font-medium">Nuevo</span>
+                        
+                        <!-- Hover Overlay - Add to cart -->
+                        <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                            <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                Añadir a la bolsa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-base font-medium mb-1"><a href="#">Mocasín Siena Piel</a></h3>
+                            <p class="text-sm text-chocolate/60">Color: Marrón Chocolate</p>
+                        </div>
+                        <span class="text-base font-serif">$145.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group">
+                    <div class="relative overflow-hidden bg-cloud aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=600&auto=format&fit=crop" alt="Sneakerina Cloud" class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                        
+                        <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                            <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                Añadir a la bolsa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-base font-medium mb-1"><a href="#">Sneakerina Cloud</a></h3>
+                            <p class="text-sm text-chocolate/60">Color: Blanco Roto</p>
+                        </div>
+                        <span class="text-base font-serif">$120.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group">
+                    <div class="relative overflow-hidden bg-cloud aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=600&auto=format&fit=crop" alt="Slingback Milano" class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                        
+                        <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                            <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                Añadir a la bolsa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-base font-medium mb-1"><a href="#">Slingback Milano</a></h3>
+                            <p class="text-sm text-chocolate/60">Color: Negro Mate</p>
+                        </div>
+                        <span class="text-base font-serif">$165.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group">
+                    <div class="relative overflow-hidden bg-cloud aspect-square mb-4 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=600&auto=format&fit=crop" alt="Bota Alta Equitación" class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                        
+                        <span class="absolute top-4 left-4 bg-butter text-chocolate text-xs uppercase tracking-wider px-2 py-1 font-medium">Bestseller</span>
+
+                        <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                            <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                Añadir a la bolsa
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-base font-medium mb-1"><a href="#">Botín Minimal</a></h3>
+                            <p class="text-sm text-chocolate/60">Color: Arena</p>
+                        </div>
+                        <span class="text-base font-serif">$185.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center md:hidden">
+                 <a href="#" class="inline-block text-sm uppercase tracking-widest border-b border-chocolate pb-1">Ver Toda la Colección</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Bolsos & Marroquinería -->
+    <section id="bolsos" class="py-24 bg-cloud border-b border-sand/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif mb-4">Bolsos & Marroquinería</h2>
+                <div class="w-16 h-px bg-chocolate"></div>
+                <p class="mt-6 text-chocolate/70 max-w-2xl font-light">
+                    Siluetas escultóricas y pieles seleccionadas con rigor. Un tributo al diseño funcional y la sofisticación discreta.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Columna Editorial Izquierda (Destacada) -->
+                <div class="w-full lg:w-5/12 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/5] bg-sand/10 mb-6">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Colección Bolsos Aura" 
+                                 class="w-full h-full object-cover img-zoom-hover opacity-90" />
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+                        </div>
+                        <span class="text-xs uppercase tracking-widest text-chocolate/60 font-semibold mb-2 block">Diseño de Autor</span>
+                        <h3 class="text-2xl font-serif mb-4">El Bolso Totem</h3>
+                        <p class="text-chocolate/70 font-light leading-relaxed mb-6">
+                            Cada pliegue y costura ha sido pensado para resistir el paso del tiempo. Fabricado a mano con cuero de curtición vegetal, representa la armonía perfecta entre capacidad y proporción estética.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="#" class="inline-block text-sm uppercase tracking-widest border-b border-chocolate pb-1 hover:text-sand hover:border-sand transition-all">Explorar Proceso Artesanal</a>
+                    </div>
+                </div>
+
+                <!-- Columna de Productos Derecha (Grid) -->
+                <div class="w-full lg:w-7/12 flex flex-col justify-between">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <!-- Producto 1: Tote Arcos -->
+                        <div class="group">
+                            <div class="relative overflow-hidden bg-white aspect-square mb-4 border border-sand/10">
+                                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800&auto=format&fit=crop" 
+                                     alt="Tote Arcos Chocolate" 
+                                     class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                                <span class="absolute top-4 left-4 bg-cloud text-chocolate text-xs uppercase tracking-wider px-2 py-1 font-medium">Nuevo</span>
+                                <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                                    <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                        Añadir a la bolsa
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-base font-medium mb-1"><a href="#">Tote Bag Arcos</a></h4>
+                                    <p class="text-sm text-chocolate/60">Color: Marrón Chocolate</p>
+                                </div>
+                                <span class="text-base font-serif">$220.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Producto 2: Bandolera Luna -->
+                        <div class="group">
+                            <div class="relative overflow-hidden bg-white aspect-square mb-4 border border-sand/10">
+                                <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=800&auto=format&fit=crop" 
+                                     alt="Bandolera Luna Arena" 
+                                     class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                                <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                                    <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                        Añadir a la bolsa
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-base font-medium mb-1"><a href="#">Bandolera Luna</a></h4>
+                                    <p class="text-sm text-chocolate/60">Color: Gamuza Arena</p>
+                                </div>
+                                <span class="text-base font-serif">$180.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Producto 3: Satchel Minimal -->
+                        <div class="group">
+                            <div class="relative overflow-hidden bg-white aspect-square mb-4 border border-sand/10">
+                                <img src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?q=80&w=800&auto=format&fit=crop" 
+                                     alt="Cartera Satchel Negro" 
+                                     class="w-full h-full object-cover object-center img-zoom-hover mix-blend-multiply" />
+                                <span class="absolute top-4 left-4 bg-butter text-chocolate text-xs uppercase tracking-wider px-2 py-1 font-medium">Bestseller</span>
+                                <div class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out">
+                                    <button onclick="addToCart()" class="w-full bg-chocolate text-cloud py-3 text-sm uppercase tracking-widest hover:bg-sand hover:text-chocolate transition-colors border border-transparent">
+                                        Añadir a la bolsa
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-base font-medium mb-1"><a href="#">Cartera Satchel</a></h4>
+                                    <p class="text-sm text-chocolate/60">Color: Negro Mate</p>
+                                </div>
+                                <span class="text-base font-serif">$245.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Bloque 4: Cita Editorial -->
+                        <div class="bg-sand/15 p-8 flex flex-col justify-center border border-sand/20 aspect-square">
+                            <span class="text-xs uppercase tracking-widest text-chocolate/60 font-semibold mb-4 block">Artesanía Circular</span>
+                            <blockquote class="text-lg font-serif italic text-chocolate/85 mb-4">
+                                "La belleza reside en lo esencial y duradero."
+                            </blockquote>
+                            <p class="text-xs text-chocolate/60 font-light leading-relaxed">
+                                Producción en lotes pequeños para minimizar el residuo. Cada pieza numerada incluye garantía de por vida.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-matcha/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1499939667766-4afceb292d05?q=80&w=1000&auto=format&fit=crop" alt="Materiales" class="w-full h-auto rounded-none shadow-xl object-cover aspect-[4/3]">
+            </div>
+            <div class="w-full md:w-1/2 text-left">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Compromiso con el detalle</h2>
+                <p class="text-lg text-chocolate/80 mb-6 font-light leading-relaxed">
+                    Utilizamos cueros de primera calidad, gamuzas suaves en tonos tierra y plantillas anatómicas que garantizan el confort durante todo el día. Creemos en crear piezas que trasciendan temporadas.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <i data-lucide="leaf" class="w-6 h-6 mb-3 text-matcha"></i>
+                        <h4 class="font-medium text-sm uppercase tracking-wider mb-2">Materiales Nobles</h4>
+                        <p class="text-sm text-chocolate/60 font-light">Pieles tratadas con procesos responsables.</p>
+                    </div>
+                    <div>
+                        <i data-lucide="feather" class="w-6 h-6 mb-3 text-sand"></i>
+                        <h4 class="font-medium text-sm uppercase tracking-wider mb-2">Confort Absoluto</h4>
+                        <p class="text-sm text-chocolate/60 font-light">Hormas diseñadas para el ritmo actual.</p>
+                    </div>
+                </div>
+                <a href="#nosotros" class="text-sm font-semibold uppercase tracking-widest border-b-2 border-chocolate pb-1 hover:text-matcha hover:border-matcha transition-colors">Conoce nuestra historia</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-chocolate text-cloud pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 border-b border-cloud/20 pb-16">
+                
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <a href="#" class="font-serif text-3xl font-semibold tracking-wider text-cloud mb-6 block">AURA</a>
+                    <p class="text-sm text-cloud/70 font-light mb-6">
+                        Redefiniendo el calzado femenino con un enfoque en el lujo silencioso, la comodidad y la estética atemporal para la mujer del 2026.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-cloud/70 hover:text-butter transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-cloud/70 hover:text-butter transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-cloud/70 hover:text-butter transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-sm uppercase tracking-widest font-semibold mb-6">Tienda</h4>
+                    <ul class="space-y-4 text-sm text-cloud/70 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Nueva Colección</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Zapatos Planos</a></li>
+                        <li><a href="#bolsos" class="hover:text-white transition-colors">Bolsos Premium</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Botas y Botines</a></li>
+                    </ul>
+                </div>
+
+                <!-- Help -->
+                <div>
+                    <h4 class="text-sm uppercase tracking-widest font-semibold mb-6">Atención al Cliente</h4>
+                    <ul class="space-y-4 text-sm text-cloud/70 font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Envíos y Devoluciones</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Guía de Tallas</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cuidado del Calzado</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-sm uppercase tracking-widest font-semibold mb-6">Únete a AURA</h4>
+                    <p class="text-sm text-cloud/70 font-light mb-4">
+                        Suscríbete para recibir acceso anticipado a nuevas colecciones e inspiración de estilo.
+                    </p>
+                    <form onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte!');" class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Tu correo electrónico" class="bg-transparent border-b border-cloud/40 py-2 px-1 text-sm text-cloud focus:outline-none focus:border-butter placeholder-cloud/50 transition-colors" required>
+                        <button type="submit" class="self-start text-sm uppercase tracking-widest font-semibold hover:text-butter transition-colors">Suscribirme</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-cloud/50 font-light">
+                <p>&copy; 2026 Aura Footwear. Todos los derechos reservados.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-cloud transition-colors">Privacidad</a>
+                    <a href="#" class="hover:text-cloud transition-colors">Términos</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons & Interactions -->
+    <script>
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+                nav.classList.replace('py-4', 'py-0');
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.classList.replace('py-0', 'py-4');
+            }
+        });
+
+        // Simple Cart Logic
+        let cartItems = 0;
+        function addToCart() {
+            cartItems++;
+            document.getElementById('cart-count').innerText = cartItems;
+            
+            // Show toast
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-20');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-20');
+            }, 3000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
